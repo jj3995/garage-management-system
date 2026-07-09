@@ -12,7 +12,7 @@ const generateToken = (user) => {
 };
 
 const register = async (req, res) => {
-  console.log("📝 Registration attempt:", req.body);
+  console.log(" Registration attempt:", req.body);
   try {
     const { username, email, password, full_name, role, phone } = req.body;
 
@@ -54,7 +54,7 @@ const register = async (req, res) => {
       data: { user: user.toJSON(), token },
     });
   } catch (error) {
-    console.error("❌ Registration error:", error);
+    console.error(" Registration error:", error);
     logger.error(`Registration error: ${error.message}`);
     res.status(500).json({
       success: false,
@@ -119,7 +119,7 @@ const login = async (req, res) => {
       data: { user: user.toJSON(), token },
     });
   } catch (error) {
-    console.error("❌ Login error:", error);
+    console.error(" Login error:", error);
     logger.error(`Login error: ${error.message}`);
     res.status(500).json({
       success: false,

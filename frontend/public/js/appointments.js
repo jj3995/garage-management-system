@@ -1,4 +1,4 @@
-console.log("✅ appointments.js loaded!");
+console.log(" appointments.js loaded!");
 
 document.addEventListener("DOMContentLoaded", function () {
   if (!requireAuth()) return;

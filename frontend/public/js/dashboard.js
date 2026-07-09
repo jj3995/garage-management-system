@@ -1,35 +1,27 @@
-// frontend/public/js/dashboard.js
-
-console.log("✅ dashboard.js loaded!");
+console.log("dashboard.js loaded!");
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("✅ DOM loaded for dashboard");
+  console.log(" DOM loaded for dashboard");
   if (!requireAuth()) return;
   updateUserDisplay();
   loadDashboardData();
 });
 
 async function loadDashboardData() {
-  console.log("🔄 Loading dashboard data...");
+  console.log(" Loading dashboard data...");
   try {
-    // Show loading states
     document.getElementById("recentAppointments").innerHTML =
       '<p class="text-muted">Loading...</p>';
     document.getElementById("lowStockItems").innerHTML =
       '<p class="text-muted">Loading...</p>';
 
-    // Load stats
     await loadStats();
-
-    // Load recent appointments
     await loadRecentAppointments();
-
-    // Load low stock items
     await loadLowStockItems();
 
-    console.log("✅ Dashboard loaded successfully");
+    console.log(" Dashboard loaded successfully");
   } catch (error) {
-    console.error("❌ Error loading dashboard:", error);
+    console.error(" Error loading dashboard:", error);
     document.getElementById("recentAppointments").innerHTML =
       '<p class="text-muted">Error loading data</p>';
     document.getElementById("lowStockItems").innerHTML =

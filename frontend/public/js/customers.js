@@ -1,9 +1,7 @@
-// frontend/public/js/customers.js
-
-console.log("✅ customers.js loaded!");
+console.log(" customers.js loaded!");
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("✅ DOM loaded");
+  console.log(" DOM loaded");
   if (!requireAuth()) return;
   updateUserDisplay();
   loadCustomers();
@@ -11,19 +9,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("customerForm");
   if (form) {
     form.addEventListener("submit", handleCustomerSubmit);
-    console.log("✅ Form event listener attached");
+    console.log(" Form event listener attached");
   }
 });
 
-// Show Add Customer Modal
 function showAddCustomer() {
-  console.log("✅ Add Customer button clicked!");
+  console.log(" Add Customer button clicked!");
   const modal = document.getElementById("customerModal");
   const form = document.getElementById("customerForm");
   const title = document.getElementById("modalTitle");
 
   if (!modal) {
-    console.error("❌ Modal not found!");
+    console.error(" Modal not found!");
     alert("Modal element not found!");
     return;
   }
@@ -32,33 +29,30 @@ function showAddCustomer() {
   document.getElementById("customerId").value = "";
   title.textContent = "Add New Customer";
   modal.style.display = "flex";
-  console.log("✅ Modal should be visible");
+  console.log(" Modal should be visible");
 }
 
-// Close Modal
 function closeCustomerModal() {
   const modal = document.getElementById("customerModal");
   if (modal) {
     modal.style.display = "none";
-    console.log("✅ Modal closed");
+    console.log(" Modal closed");
   }
 }
 
-// Load customers from API
 async function loadCustomers() {
-  console.log("🔄 Loading customers...");
+  console.log(" Loading customers...");
   try {
     const data = await apiCall("/customers");
     const customers = data.data || [];
     renderCustomers(customers);
   } catch (error) {
-    console.error("❌ Error loading customers:", error);
+    console.error(" Error loading customers:", error);
     document.getElementById("customerList").innerHTML =
       '<p class="text-muted">Error loading customers</p>';
   }
 }
 
-// Render customers table
 function renderCustomers(customers) {
   const container = document.getElementById("customerList");
 
@@ -110,7 +104,7 @@ function renderCustomers(customers) {
 // Handle form submission
 async function handleCustomerSubmit(event) {
   event.preventDefault();
-  console.log("✅ Form submitted");
+  console.log(" Form submitted");
 
   const id = document.getElementById("customerId").value;
   const data = {
@@ -147,12 +141,11 @@ async function handleCustomerSubmit(event) {
     closeCustomerModal();
     loadCustomers();
   } catch (error) {
-    console.error("❌ Error saving customer:", error);
+    console.error(" Error saving customer:", error);
     showError(error.message || "Error saving customer");
   }
 }
 
-// Edit customer
 function editCustomer(id) {
   apiCall(`/customers/${id}`)
     .then((data) => {
@@ -174,12 +167,11 @@ function editCustomer(id) {
       modal.style.display = "flex";
     })
     .catch((error) => {
-      console.error("❌ Error loading customer:", error);
+      console.error(" Error loading customer:", error);
       showError("Error loading customer data");
     });
 }
 
-// Delete customer
 async function deleteCustomer(id) {
   if (confirm("Are you sure you want to delete this customer?")) {
     try {
@@ -192,7 +184,6 @@ async function deleteCustomer(id) {
   }
 }
 
-// Close modal when clicking outside
 document.addEventListener("click", function (event) {
   const modal = document.getElementById("customerModal");
   if (modal && event.target === modal) {
@@ -200,4 +191,4 @@ document.addEventListener("click", function (event) {
   }
 });
 
-console.log("✅ customers.js ready!");
+console.log(" customers.js ready!");

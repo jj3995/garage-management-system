@@ -1,4 +1,3 @@
-// controllers/inventoryController.js
 const { Inventory } = require("../models");
 
 const getInventory = async (req, res) => {
@@ -24,7 +23,7 @@ const getInventoryItem = async (req, res) => {
 };
 
 const createInventoryItem = async (req, res) => {
-  console.log("📝 Creating inventory item:", req.body);
+  console.log(" Creating inventory item:", req.body);
   try {
     const {
       part_name,
@@ -61,7 +60,7 @@ const createInventoryItem = async (req, res) => {
       .status(201)
       .json({ success: true, message: "Item created", data: item });
   } catch (error) {
-    console.error("❌ Create inventory error:", error);
+    console.error(" Create inventory error:", error);
     res
       .status(500)
       .json({ success: false, message: error.message || "Server error" });

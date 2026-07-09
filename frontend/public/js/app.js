@@ -1,5 +1,3 @@
-// frontend/public/js/app.js
-
 const API_URL = "/api";
 
 async function apiCall(endpoint, options = {}) {
@@ -119,7 +117,6 @@ async function logout() {
   }
 }
 
-// Export for use in other scripts
 window.apiCall = apiCall;
 window.formatCurrency = formatCurrency;
 window.formatDate = formatDate;

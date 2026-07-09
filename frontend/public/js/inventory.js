@@ -1,9 +1,7 @@
-// frontend/public/js/inventory.js
-
-console.log("✅ inventory.js loaded!");
+console.log(" inventory.js loaded!");
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("✅ DOM loaded for inventory");
+  console.log(" DOM loaded for inventory");
   if (!requireAuth()) return;
   updateUserDisplay();
   loadInventory();
@@ -11,19 +9,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("inventoryForm");
   if (form) {
     form.addEventListener("submit", handleInventorySubmit);
-    console.log("✅ Inventory form listener attached");
+    console.log(" Inventory form listener attached");
   }
 });
 
-// Show Add Item Modal
 function showAddItem() {
-  console.log("✅ Add Item button clicked!");
+  console.log(" Add Item button clicked!");
   const modal = document.getElementById("inventoryModal");
   const form = document.getElementById("inventoryForm");
   const title = document.getElementById("modalTitle");
 
   if (!modal) {
-    console.error("❌ Modal not found!");
+    console.error(" Modal not found!");
     return;
   }
 
@@ -31,33 +28,30 @@ function showAddItem() {
   document.getElementById("itemId").value = "";
   title.textContent = "Add Inventory Item";
   modal.style.display = "flex";
-  console.log("✅ Inventory modal should be visible");
+  console.log(" Inventory modal should be visible");
 }
 
-// Close Modal
 function closeInventoryModal() {
   const modal = document.getElementById("inventoryModal");
   if (modal) {
     modal.style.display = "none";
-    console.log("✅ Inventory modal closed");
+    console.log(" Inventory modal closed");
   }
 }
 
-// Load inventory from API
 async function loadInventory() {
-  console.log("🔄 Loading inventory...");
+  console.log(" Loading inventory...");
   try {
     const data = await apiCall("/inventory");
     const items = data.data || [];
     renderInventory(items);
   } catch (error) {
-    console.error("❌ Error loading inventory:", error);
+    console.error(" Error loading inventory:", error);
     document.getElementById("inventoryList").innerHTML =
       '<p class="text-muted">Error loading inventory</p>';
   }
 }
 
-// Render inventory table
 function renderInventory(items) {
   const container = document.getElementById("inventoryList");
 
@@ -109,10 +103,9 @@ function renderInventory(items) {
   container.innerHTML = html;
 }
 
-// Handle form submission
 async function handleInventorySubmit(event) {
   event.preventDefault();
-  console.log("✅ Inventory form submitted");
+  console.log(" Inventory form submitted");
 
   const id = document.getElementById("itemId").value;
   const data = {
@@ -151,12 +144,11 @@ async function handleInventorySubmit(event) {
     closeInventoryModal();
     loadInventory();
   } catch (error) {
-    console.error("❌ Error saving inventory item:", error);
+    console.error(" Error saving inventory item:", error);
     showError(error.message || "Error saving inventory item");
   }
 }
 
-// Edit item
 function editItem(id) {
   apiCall(`/inventory/${id}`)
     .then((data) => {
@@ -179,12 +171,11 @@ function editItem(id) {
       modal.style.display = "flex";
     })
     .catch((error) => {
-      console.error("❌ Error loading inventory item:", error);
+      console.error(" Error loading inventory item:", error);
       showError("Error loading inventory item data");
     });
 }
 
-// Delete item
 async function deleteItem(id) {
   if (confirm("Are you sure you want to delete this inventory item?")) {
     try {
@@ -197,7 +188,6 @@ async function deleteItem(id) {
   }
 }
 
-// Close modal when clicking outside
 document.addEventListener("click", function (event) {
   const modal = document.getElementById("inventoryModal");
   if (modal && event.target === modal) {
@@ -205,4 +195,4 @@ document.addEventListener("click", function (event) {
   }
 });
 
-console.log("✅ inventory.js ready!");
+console.log(" inventory.js ready!");

@@ -1,9 +1,7 @@
-// frontend/public/js/vehicles.js
-
-console.log("✅ vehicles.js loaded!");
+console.log(" vehicles.js loaded!");
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("✅ DOM loaded for vehicles");
+  console.log(" DOM loaded for vehicles");
   if (!requireAuth()) return;
   updateUserDisplay();
   loadVehicles();
@@ -12,13 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("vehicleForm");
   if (form) {
     form.addEventListener("submit", handleVehicleSubmit);
-    console.log("✅ Vehicle form listener attached");
+    console.log(" Vehicle form listener attached");
   }
 });
 
-// Load customers for dropdown
 async function loadCustomersForDropdown() {
-  console.log("🔄 Loading customers for dropdown...");
+  console.log(" Loading customers for dropdown...");
   try {
     const data = await apiCall("/customers");
     const customers = data.data || [];
@@ -31,22 +28,21 @@ async function loadCustomersForDropdown() {
                     <option value="${customer.id}">${customer.first_name} ${customer.last_name}</option>
                 `;
       });
-      console.log("✅ Customers loaded for dropdown");
+      console.log(" Customers loaded for dropdown");
     }
   } catch (error) {
-    console.error("❌ Error loading customers:", error);
+    console.error(" Error loading customers:", error);
   }
 }
 
-// Show Add Vehicle Modal
 function showAddVehicle() {
-  console.log("✅ Add Vehicle button clicked!");
+  console.log(" Add Vehicle button clicked!");
   const modal = document.getElementById("vehicleModal");
   const form = document.getElementById("vehicleForm");
   const title = document.getElementById("modalTitle");
 
   if (!modal) {
-    console.error("❌ Modal not found!");
+    console.error(" Modal not found!");
     return;
   }
 
@@ -54,33 +50,30 @@ function showAddVehicle() {
   document.getElementById("vehicleId").value = "";
   title.textContent = "Add New Vehicle";
   modal.style.display = "flex";
-  console.log("✅ Vehicle modal should be visible");
+  console.log(" Vehicle modal should be visible");
 }
 
-// Close Modal
 function closeVehicleModal() {
   const modal = document.getElementById("vehicleModal");
   if (modal) {
     modal.style.display = "none";
-    console.log("✅ Vehicle modal closed");
+    console.log(" Vehicle modal closed");
   }
 }
 
-// Load vehicles from API
 async function loadVehicles() {
-  console.log("🔄 Loading vehicles...");
+  console.log(" Loading vehicles...");
   try {
     const data = await apiCall("/vehicles");
     const vehicles = data.data || [];
     renderVehicles(vehicles);
   } catch (error) {
-    console.error("❌ Error loading vehicles:", error);
+    console.error(" Error loading vehicles:", error);
     document.getElementById("vehicleList").innerHTML =
       '<p class="text-muted">Error loading vehicles</p>';
   }
 }
 
-// Render vehicles table
 function renderVehicles(vehicles) {
   const container = document.getElementById("vehicleList");
 
@@ -135,10 +128,9 @@ function renderVehicles(vehicles) {
   container.innerHTML = html;
 }
 
-// Handle form submission
 async function handleVehicleSubmit(event) {
   event.preventDefault();
-  console.log("✅ Vehicle form submitted");
+  console.log(" Vehicle form submitted");
 
   const id = document.getElementById("vehicleId").value;
   const data = {
@@ -183,12 +175,11 @@ async function handleVehicleSubmit(event) {
     closeVehicleModal();
     loadVehicles();
   } catch (error) {
-    console.error("❌ Error saving vehicle:", error);
+    console.error(" Error saving vehicle:", error);
     showError(error.message || "Error saving vehicle");
   }
 }
 
-// Edit vehicle
 function editVehicle(id) {
   apiCall(`/vehicles/${id}`)
     .then((data) => {
@@ -214,12 +205,11 @@ function editVehicle(id) {
       modal.style.display = "flex";
     })
     .catch((error) => {
-      console.error("❌ Error loading vehicle:", error);
+      console.error(" Error loading vehicle:", error);
       showError("Error loading vehicle data");
     });
 }
 
-// Delete vehicle
 async function deleteVehicle(id) {
   if (confirm("Are you sure you want to delete this vehicle?")) {
     try {
@@ -232,7 +222,6 @@ async function deleteVehicle(id) {
   }
 }
 
-// Close modal when clicking outside
 document.addEventListener("click", function (event) {
   const modal = document.getElementById("vehicleModal");
   if (modal && event.target === modal) {
@@ -240,4 +229,4 @@ document.addEventListener("click", function (event) {
   }
 });
 
-console.log("✅ vehicles.js ready!");
+console.log(" vehicles.js ready!");

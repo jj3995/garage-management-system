@@ -1,9 +1,7 @@
-// frontend/public/js/services.js
-
-console.log("✅ services.js loaded!");
+console.log(" services.js loaded!");
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("✅ DOM loaded for services");
+  console.log(" DOM loaded for services");
   if (!requireAuth()) return;
   updateUserDisplay();
   loadServices();
@@ -11,19 +9,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("serviceForm");
   if (form) {
     form.addEventListener("submit", handleServiceSubmit);
-    console.log("✅ Service form listener attached");
+    console.log(" Service form listener attached");
   }
 });
 
-// Show Add Service Modal
 function showAddService() {
-  console.log("✅ Add Service button clicked!");
+  console.log(" Add Service button clicked!");
   const modal = document.getElementById("serviceModal");
   const form = document.getElementById("serviceForm");
   const title = document.getElementById("modalTitle");
 
   if (!modal) {
-    console.error("❌ Modal not found!");
+    console.error(" Modal not found!");
     return;
   }
 
@@ -31,33 +28,30 @@ function showAddService() {
   document.getElementById("serviceId").value = "";
   title.textContent = "Add New Service";
   modal.style.display = "flex";
-  console.log("✅ Service modal should be visible");
+  console.log(" Service modal should be visible");
 }
 
-// Close Modal
 function closeServiceModal() {
   const modal = document.getElementById("serviceModal");
   if (modal) {
     modal.style.display = "none";
-    console.log("✅ Service modal closed");
+    console.log(" Service modal closed");
   }
 }
 
-// Load services from API
 async function loadServices() {
-  console.log("🔄 Loading services...");
+  console.log(" Loading services...");
   try {
     const data = await apiCall("/services");
     const services = data.data || [];
     renderServices(services);
   } catch (error) {
-    console.error("❌ Error loading services:", error);
+    console.error(" Error loading services:", error);
     document.getElementById("serviceList").innerHTML =
       '<p class="text-muted">Error loading services</p>';
   }
 }
 
-// Render services table
 function renderServices(services) {
   const container = document.getElementById("serviceList");
 
@@ -106,10 +100,9 @@ function renderServices(services) {
   container.innerHTML = html;
 }
 
-// Handle form submission
 async function handleServiceSubmit(event) {
   event.preventDefault();
-  console.log("✅ Service form submitted");
+  console.log(" Service form submitted");
 
   const id = document.getElementById("serviceId").value;
   const data = {
@@ -145,12 +138,11 @@ async function handleServiceSubmit(event) {
     closeServiceModal();
     loadServices();
   } catch (error) {
-    console.error("❌ Error saving service:", error);
+    console.error(" Error saving service:", error);
     showError(error.message || "Error saving service");
   }
 }
 
-// Edit service
 function editService(id) {
   apiCall(`/services/${id}`)
     .then((data) => {
@@ -174,12 +166,11 @@ function editService(id) {
       modal.style.display = "flex";
     })
     .catch((error) => {
-      console.error("❌ Error loading service:", error);
+      console.error(" Error loading service:", error);
       showError("Error loading service data");
     });
 }
 
-// Delete service
 async function deleteService(id) {
   if (confirm("Are you sure you want to delete this service?")) {
     try {
@@ -192,7 +183,6 @@ async function deleteService(id) {
   }
 }
 
-// Close modal when clicking outside
 document.addEventListener("click", function (event) {
   const modal = document.getElementById("serviceModal");
   if (modal && event.target === modal) {
@@ -200,4 +190,4 @@ document.addEventListener("click", function (event) {
   }
 });
 
-console.log("✅ services.js ready!");
+console.log(" services.js ready!");

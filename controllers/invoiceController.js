@@ -1,4 +1,3 @@
-// controllers/invoiceController.js
 const { Invoice, Customer, Appointment } = require("../models");
 
 const getInvoices = async (req, res) => {
@@ -35,7 +34,7 @@ const getInvoice = async (req, res) => {
 };
 
 const createInvoice = async (req, res) => {
-  console.log("📝 Creating invoice:", req.body);
+  console.log(" Creating invoice:", req.body);
   try {
     const {
       customer_id,
@@ -56,8 +55,6 @@ const createInvoice = async (req, res) => {
         message: "Customer, subtotal, and total are required",
       });
     }
-
-    // Generate invoice number
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);
     const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -85,7 +82,7 @@ const createInvoice = async (req, res) => {
       .status(201)
       .json({ success: true, message: "Invoice created", data: invoice });
   } catch (error) {
-    console.error("❌ Create invoice error:", error);
+    console.error(" Create invoice error:", error);
     res
       .status(500)
       .json({ success: false, message: error.message || "Server error" });

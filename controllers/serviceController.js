@@ -1,4 +1,3 @@
-// controllers/serviceController.js
 const { Service } = require("../models");
 
 const getServices = async (req, res) => {
@@ -24,7 +23,7 @@ const getService = async (req, res) => {
 };
 
 const createService = async (req, res) => {
-  console.log("📝 Creating service:", req.body);
+  console.log(" Creating service:", req.body);
   try {
     const {
       name,
@@ -55,7 +54,7 @@ const createService = async (req, res) => {
       .status(201)
       .json({ success: true, message: "Service created", data: service });
   } catch (error) {
-    console.error("❌ Create service error:", error);
+    console.error(" Create service error:", error);
     res
       .status(500)
       .json({ success: false, message: error.message || "Server error" });

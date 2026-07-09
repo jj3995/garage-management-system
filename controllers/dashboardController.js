@@ -1,4 +1,3 @@
-// controllers/dashboardController.js
 const {
   Customer,
   Vehicle,
@@ -8,12 +7,8 @@ const {
   Service,
 } = require("../models");
 const { Op } = require("sequelize");
-
-// @desc    Get dashboard stats
-// @route   GET /api/dashboard/stats
-// @access  Private
 const getDashboardStats = async (req, res) => {
-  console.log("📊 Getting dashboard stats...");
+  console.log(" Getting dashboard stats...");
   try {
     const today = new Date().toISOString().split("T")[0];
     const monthStart = new Date(
@@ -35,8 +30,6 @@ const getDashboardStats = async (req, res) => {
       Service.count({ where: { is_active: true } }),
       Inventory.count(),
     ]);
-
-    // Get monthly revenue
     const monthlyInvoices = await Invoice.findAll({
       where: {
         created_at: { [Op.gte]: monthStart },
@@ -48,14 +41,10 @@ const getDashboardStats = async (req, res) => {
       (sum, inv) => sum + parseFloat(inv.total || 0),
       0,
     );
-
-    // Get low stock items
     const lowStockItems = await Inventory.findAll({
       where: { quantity: { [Op.lt]: 5 } },
       limit: 5,
     });
-
-    // Get recent appointments
     const recentAppointments = await Appointment.findAll({
       limit: 5,
       order: [["created_at", "DESC"]],
@@ -81,7 +70,7 @@ const getDashboardStats = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("❌ Get dashboard stats error:", error);
+    console.error(" Get dashboard stats error:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };

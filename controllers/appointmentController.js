@@ -1,4 +1,3 @@
-// controllers/appointmentController.js
 const { Appointment, Customer, Vehicle, Service } = require("../models");
 
 const getAppointments = async (req, res) => {
@@ -37,7 +36,7 @@ const getAppointment = async (req, res) => {
 };
 
 const createAppointment = async (req, res) => {
-  console.log("📝 Creating appointment:", req.body);
+  console.log(" Creating appointment:", req.body);
   try {
     const {
       customer_id,
@@ -67,15 +66,13 @@ const createAppointment = async (req, res) => {
       created_by: req.user.id,
     });
 
-    res
-      .status(201)
-      .json({
-        success: true,
-        message: "Appointment created",
-        data: appointment,
-      });
+    res.status(201).json({
+      success: true,
+      message: "Appointment created",
+      data: appointment,
+    });
   } catch (error) {
-    console.error("❌ Create appointment error:", error);
+    console.error(" Create appointment error:", error);
     res
       .status(500)
       .json({ success: false, message: error.message || "Server error" });

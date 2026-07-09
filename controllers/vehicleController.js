@@ -1,4 +1,3 @@
-// controllers/vehicleController.js
 const { Vehicle, Customer } = require("../models");
 
 const getVehicles = async (req, res) => {
@@ -11,7 +10,7 @@ const getVehicles = async (req, res) => {
     });
     res.json({ success: true, data: vehicles });
   } catch (error) {
-    console.error("❌ Get vehicles error:", error);
+    console.error(" Get vehicles error:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
@@ -34,7 +33,7 @@ const getVehicle = async (req, res) => {
 };
 
 const createVehicle = async (req, res) => {
-  console.log("📝 Creating vehicle:", req.body);
+  console.log(" Creating vehicle:", req.body);
   try {
     const {
       customer_id,
@@ -73,7 +72,7 @@ const createVehicle = async (req, res) => {
       .status(201)
       .json({ success: true, message: "Vehicle created", data: vehicle });
   } catch (error) {
-    console.error("❌ Create vehicle error:", error);
+    console.error(" Create vehicle error:", error);
     res
       .status(500)
       .json({ success: false, message: error.message || "Server error" });
