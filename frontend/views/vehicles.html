@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicles - Garage Management System</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h2>🚗 Garage Management</h2>
+      </div>
+      <div class="nav-menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/customers">Customers</a>
+        <a href="/vehicles" class="active">Vehicles</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/services">Services</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/invoices">Invoices</a>
+      </div>
+      <div class="nav-user">
+        <span id="userName"></span>
+        <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </nav>
+
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
+          <div>
+            <h1>🚗 Vehicles</h1>
+            <p>Manage customer vehicles</p>
+          </div>
+          <button class="btn btn-primary" onclick="showAddVehicle()">
+            + Add Vehicle
+          </button>
+        </div>
+      </div>
+
+      <div id="vehicleList">
+        <p class="text-muted">Loading...</p>
+      </div>
+    </div>
+
+    <!-- Add/Edit Vehicle Modal -->
+    <div id="vehicleModal" class="modal" style="display: none">
+      <div
+        class="modal-content"
+        style="
+          max-width: 600px;
+          margin: 50px auto;
+          background: white;
+          padding: 30px;
+          border-radius: 10px;
+        "
+      >
+        <h2 id="modalTitle">Add New Vehicle</h2>
+        <form id="vehicleForm">
+          <input type="hidden" id="vehicleId" />
+
+          <div class="form-group">
+            <label for="vehicle_customer_id">Customer *</label>
+            <select id="vehicle_customer_id" class="form-control" required>
+              <option value="">Select Customer</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label for="make">Make *</label>
+              <input
+                type="text"
+                id="make"
+                class="form-control"
+                placeholder="Toyota"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="model">Model *</label>
+              <input
+                type="text"
+                id="model"
+                class="form-control"
+                placeholder="Camry"
+                required
+              />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label for="year">Year *</label>
+              <input
+                type="number"
+                id="year"
+                class="form-control"
+                placeholder="2020"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="license_plate">License Plate *</label>
+              <input
+                type="text"
+                id="license_plate"
+                class="form-control"
+                placeholder="ABC123"
+                required
+              />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label for="vin">VIN</label>
+              <input
+                type="text"
+                id="vin"
+                class="form-control"
+                placeholder="17 character VIN"
+              />
+            </div>
+            <div class="form-group">
+              <label for="color">Color</label>
+              <input
+                type="text"
+                id="color"
+                class="form-control"
+                placeholder="Silver"
+              />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label for="mileage">Mileage</label>
+              <input
+                type="number"
+                id="mileage"
+                class="form-control"
+                placeholder="15000"
+              />
+            </div>
+            <div class="form-group">
+              <label for="transmission">Transmission</label>
+              <select id="transmission" class="form-control">
+                <option value="">Select</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+                <option value="CVT">CVT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="engine_type">Engine Type</label>
+            <input
+              type="text"
+              id="engine_type"
+              class="form-control"
+              placeholder="V6, 4-Cylinder"
+            />
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 20px">
+            <button type="submit" class="btn btn-primary">Save Vehicle</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeVehicleModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/vehicles.js"></script>
+  </body>
+</html>

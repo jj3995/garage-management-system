@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoices - Garage Management System</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h2>🚗 Garage Management</h2>
+      </div>
+      <div class="nav-menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/customers">Customers</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/services">Services</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/invoices" class="active">Invoices</a>
+      </div>
+      <div class="nav-user">
+        <span id="userName"></span>
+        <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </nav>
+
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
+          <div>
+            <h1>💰 Invoices</h1>
+            <p>Manage customer invoices</p>
+          </div>
+          <button class="btn btn-primary" onclick="showAddInvoice()">
+            + New Invoice
+          </button>
+        </div>
+      </div>
+
+      <div id="invoiceList">
+        <p class="text-muted">Loading...</p>
+      </div>
+    </div>
+
+    <!-- Add/Edit Invoice Modal -->
+    <div id="invoiceModal" class="modal" style="display: none">
+      <div
+        class="modal-content"
+        style="
+          max-width: 600px;
+          margin: 50px auto;
+          background: white;
+          padding: 30px;
+          border-radius: 10px;
+        "
+      >
+        <h2 id="modalTitle">New Invoice</h2>
+        <form id="invoiceForm">
+          <input type="hidden" id="invoiceId" />
+
+          <div class="form-group">
+            <label for="inv_customer_id">Customer *</label>
+            <select id="inv_customer_id" class="form-control" required>
+              <option value="">Select Customer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inv_appointment_id">Appointment</label>
+            <select id="inv_appointment_id" class="form-control">
+              <option value="">Select Appointment</option>
+            </select>
+          </div>
+
+          <div
+            style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px"
+          >
+            <div class="form-group">
+              <label for="subtotal">Subtotal *</label>
+              <input
+                type="number"
+                id="subtotal"
+                class="form-control"
+                placeholder="0.00"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="tax">Tax</label>
+              <input
+                type="number"
+                id="tax"
+                class="form-control"
+                placeholder="0.00"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="discount">Discount</label>
+              <input
+                type="number"
+                id="discount"
+                class="form-control"
+                placeholder="0.00"
+                step="0.01"
+                value="0"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="total">Total *</label>
+            <input
+              type="number"
+              id="total"
+              class="form-control"
+              placeholder="0.00"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="inv_status">Status</label>
+            <select id="inv_status" class="form-control">
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="payment_method">Payment Method</label>
+            <select id="payment_method" class="form-control">
+              <option value="">Select Method</option>
+              <option value="Cash">Cash</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Mobile Payment">Mobile Payment</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="due_date">Due Date</label>
+            <input type="date" id="due_date" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="inv_notes">Notes</label>
+            <textarea
+              id="inv_notes"
+              class="form-control"
+              rows="2"
+              placeholder="Invoice notes..."
+            ></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 20px">
+            <button type="submit" class="btn btn-primary">
+              Create Invoice
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeInvoiceModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/invoices.js"></script>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services - Garage Management System</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h2>🚗 Garage Management</h2>
+      </div>
+      <div class="nav-menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/customers">Customers</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/services" class="active">Services</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/invoices">Invoices</a>
+      </div>
+      <div class="nav-user">
+        <span id="userName"></span>
+        <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </nav>
+
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
+          <div>
+            <h1>🔧 Services</h1>
+            <p>Manage available services</p>
+          </div>
+          <button class="btn btn-primary" onclick="showAddService()">
+            + Add Service
+          </button>
+        </div>
+      </div>
+
+      <div id="serviceList">
+        <p class="text-muted">Loading...</p>
+      </div>
+    </div>
+
+    <!-- Add/Edit Service Modal -->
+    <div id="serviceModal" class="modal" style="display: none">
+      <div
+        class="modal-content"
+        style="
+          max-width: 600px;
+          margin: 50px auto;
+          background: white;
+          padding: 30px;
+          border-radius: 10px;
+        "
+      >
+        <h2 id="modalTitle">Add New Service</h2>
+        <form id="serviceForm">
+          <input type="hidden" id="serviceId" />
+
+          <div class="form-group">
+            <label for="service_name">Service Name *</label>
+            <input
+              type="text"
+              id="service_name"
+              class="form-control"
+              placeholder="e.g., Oil Change"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="service_description">Description</label>
+            <textarea
+              id="service_description"
+              class="form-control"
+              rows="2"
+              placeholder="Service description..."
+            ></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label for="service_price">Base Price *</label>
+              <input
+                type="number"
+                id="service_price"
+                class="form-control"
+                placeholder="0.00"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="service_hours">Estimated Hours</label>
+              <input
+                type="number"
+                id="service_hours"
+                class="form-control"
+                placeholder="e.g., 1.5"
+                step="0.25"
+              />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label for="service_type">Service Type</label>
+              <select id="service_type" class="form-control">
+                <option value="">Select Type</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="repair">Repair</option>
+                <option value="inspection">Inspection</option>
+                <option value="diagnostic">Diagnostic</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="service_category">Category</label>
+              <input
+                type="text"
+                id="service_category"
+                class="form-control"
+                placeholder="e.g., Engine, Brakes"
+              />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 20px">
+            <button type="submit" class="btn btn-primary">Save Service</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeServiceModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/services.js"></script>
+  </body>
+</html>
