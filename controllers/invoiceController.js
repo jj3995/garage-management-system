@@ -1,9 +1,7 @@
 // controllers/invoiceController.js
-const { Invoice, Customer, Appointment, User } = require("../models");
+const { Invoice, Customer, Appointment } = require("../models");
 
-// Get all invoices
 const getInvoices = async (req, res) => {
-  console.log("📋 Getting all invoices...");
   try {
     const invoices = await Invoice.findAll({
       include: [
@@ -12,16 +10,13 @@ const getInvoices = async (req, res) => {
       ],
       order: [["created_at", "DESC"]],
     });
-    res.json({ success: true, count: invoices.length, data: invoices });
+    res.json({ success: true, data: invoices });
   } catch (error) {
-    console.error("❌ Get invoices error:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// Get single invoice
 const getInvoice = async (req, res) => {
-  console.log(`📋 Getting invoice ${req.params.id}...`);
   try {
     const invoice = await Invoice.findByPk(req.params.id, {
       include: [
@@ -29,21 +24,18 @@ const getInvoice = async (req, res) => {
         { model: Appointment, attributes: ["id", "appointment_date"] },
       ],
     });
-    if (!invoice) {
+    if (!invoice)
       return res
         .status(404)
         .json({ success: false, message: "Invoice not found" });
-    }
     res.json({ success: true, data: invoice });
   } catch (error) {
-    console.error("❌ Get invoice error:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// Create invoice
 const createInvoice = async (req, res) => {
-  console.log("📝 Creating invoice with data:", req.body);
+  console.log("📝 Creating invoice:", req.body);
   try {
     const {
       customer_id,
@@ -58,7 +50,6 @@ const createInvoice = async (req, res) => {
       notes,
     } = req.body;
 
-    // Validate
     if (!customer_id || !subtotal || !total) {
       return res.status(400).json({
         success: false,
@@ -78,7 +69,7 @@ const createInvoice = async (req, res) => {
     const invoice = await Invoice.create({
       customer_id: parseInt(customer_id),
       appointment_id: appointment_id ? parseInt(appointment_id) : null,
-      invoice_number: invoice_number,
+      invoice_number,
       subtotal: parseFloat(subtotal),
       tax: parseFloat(tax) || 0,
       discount: parseFloat(discount) || 0,
@@ -90,89 +81,57 @@ const createInvoice = async (req, res) => {
       created_by: req.user.id,
     });
 
-    console.log("✅ Invoice created:", invoice.id);
-    res.status(201).json({
-      success: true,
-      message: "Invoice created successfully",
-      data: invoice,
-    });
+    res
+      .status(201)
+      .json({ success: true, message: "Invoice created", data: invoice });
   } catch (error) {
     console.error("❌ Create invoice error:", error);
-    console.error("❌ Error stack:", error.stack);
-    res.status(500).json({
-      success: false,
-      message: "Server error creating invoice",
-      error: process.env.NODE_ENV === "development" ? error.message : undefined,
-    });
+    res
+      .status(500)
+      .json({ success: false, message: error.message || "Server error" });
   }
 };
 
-// Update invoice
 const updateInvoice = async (req, res) => {
-  console.log(`📝 Updating invoice ${req.params.id}:`, req.body);
   try {
     const invoice = await Invoice.findByPk(req.params.id);
-    if (!invoice) {
+    if (!invoice)
       return res
         .status(404)
         .json({ success: false, message: "Invoice not found" });
-    }
     await invoice.update(req.body);
-    res.json({
-      success: true,
-      message: "Invoice updated successfully",
-      data: invoice,
-    });
+    res.json({ success: true, message: "Invoice updated", data: invoice });
   } catch (error) {
-    console.error("❌ Update invoice error:", error);
-    res
-      .status(500)
-      .json({ success: false, message: "Server error updating invoice" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// Update invoice status
 const updateInvoiceStatus = async (req, res) => {
-  console.log(`📝 Updating invoice status ${req.params.id}:`, req.body);
   try {
     const { status } = req.body;
     const invoice = await Invoice.findByPk(req.params.id);
-    if (!invoice) {
+    if (!invoice)
       return res
         .status(404)
         .json({ success: false, message: "Invoice not found" });
-    }
     await invoice.update({ status });
-    res.json({
-      success: true,
-      message: "Invoice status updated",
-      data: invoice,
-    });
+    res.json({ success: true, message: "Status updated", data: invoice });
   } catch (error) {
-    console.error("❌ Update status error:", error);
-    res
-      .status(500)
-      .json({ success: false, message: "Server error updating status" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// Delete invoice
 const deleteInvoice = async (req, res) => {
-  console.log(`🗑️ Deleting invoice ${req.params.id}...`);
   try {
     const invoice = await Invoice.findByPk(req.params.id);
-    if (!invoice) {
+    if (!invoice)
       return res
         .status(404)
         .json({ success: false, message: "Invoice not found" });
-    }
     await invoice.destroy();
-    res.json({ success: true, message: "Invoice deleted successfully" });
+    res.json({ success: true, message: "Invoice deleted" });
   } catch (error) {
-    console.error("❌ Delete invoice error:", error);
-    res
-      .status(500)
-      .json({ success: false, message: "Server error deleting invoice" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 

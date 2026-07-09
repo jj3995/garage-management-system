@@ -25,3 +25,5 @@
 2026-07-09 11:52:52 [INFO]: User logged in: testuser123 
 2026-07-09 12:02:43 [INFO]: User logged in: testuser123 
 2026-07-09 12:14:49 [INFO]: New user registered: yoni123 
+2026-07-09 12:43:19 [INFO]: User logged out: yoni123 
+2026-07-09 12:43:27 [INFO]: User logged in: testuser123 

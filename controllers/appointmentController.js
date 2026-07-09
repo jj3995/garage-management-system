@@ -1,47 +1,37 @@
-const { Appointment, Customer, Vehicle, Service, User } = require("../models");
+// controllers/appointmentController.js
+const { Appointment, Customer, Vehicle, Service } = require("../models");
 
 const getAppointments = async (req, res) => {
-  console.log("📋 Getting all appointments...");
   try {
     const appointments = await Appointment.findAll({
       include: [
         { model: Customer, attributes: ["id", "first_name", "last_name"] },
-        {
-          model: Vehicle,
-          attributes: ["id", "make", "model", "license_plate"],
-        },
+        { model: Vehicle, attributes: ["id", "make", "model"] },
         { model: Service, attributes: ["id", "name"] },
       ],
       order: [["appointment_date", "DESC"]],
     });
-    res.json({ success: true, count: appointments.length, data: appointments });
+    res.json({ success: true, data: appointments });
   } catch (error) {
-    console.error("❌ Get appointments error:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
 const getAppointment = async (req, res) => {
-  console.log(`📋 Getting appointment ${req.params.id}...`);
   try {
     const appointment = await Appointment.findByPk(req.params.id, {
       include: [
         { model: Customer, attributes: ["id", "first_name", "last_name"] },
-        {
-          model: Vehicle,
-          attributes: ["id", "make", "model", "license_plate"],
-        },
+        { model: Vehicle, attributes: ["id", "make", "model"] },
         { model: Service, attributes: ["id", "name"] },
       ],
     });
-    if (!appointment) {
+    if (!appointment)
       return res
         .status(404)
         .json({ success: false, message: "Appointment not found" });
-    }
     res.json({ success: true, data: appointment });
   } catch (error) {
-    console.error("❌ Get appointment error:", error);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
@@ -49,90 +39,93 @@ const getAppointment = async (req, res) => {
 const createAppointment = async (req, res) => {
   console.log("📝 Creating appointment:", req.body);
   try {
-    const appointmentData = { ...req.body, created_by: req.user.id };
-    const appointment = await Appointment.create(appointmentData);
-    console.log("✅ Appointment created:", appointment.id);
+    const {
+      customer_id,
+      vehicle_id,
+      service_id,
+      appointment_date,
+      appointment_time,
+      status,
+      notes,
+    } = req.body;
+
+    if (!customer_id || !vehicle_id || !appointment_date || !appointment_time) {
+      return res.status(400).json({
+        success: false,
+        message: "Customer, Vehicle, Date, and Time are required",
+      });
+    }
+
+    const appointment = await Appointment.create({
+      customer_id: parseInt(customer_id),
+      vehicle_id: parseInt(vehicle_id),
+      service_id: service_id ? parseInt(service_id) : null,
+      appointment_date,
+      appointment_time,
+      status: status || "scheduled",
+      notes: notes || null,
+      created_by: req.user.id,
+    });
+
     res
       .status(201)
       .json({
         success: true,
-        message: "Appointment created successfully",
+        message: "Appointment created",
         data: appointment,
       });
   } catch (error) {
     console.error("❌ Create appointment error:", error);
     res
       .status(500)
-      .json({ success: false, message: "Server error creating appointment" });
+      .json({ success: false, message: error.message || "Server error" });
   }
 };
 
 const updateAppointment = async (req, res) => {
-  console.log(`📝 Updating appointment ${req.params.id}:`, req.body);
   try {
     const appointment = await Appointment.findByPk(req.params.id);
-    if (!appointment) {
+    if (!appointment)
       return res
         .status(404)
         .json({ success: false, message: "Appointment not found" });
-    }
     await appointment.update(req.body);
-    console.log("✅ Appointment updated:", appointment.id);
     res.json({
       success: true,
-      message: "Appointment updated successfully",
+      message: "Appointment updated",
       data: appointment,
     });
   } catch (error) {
-    console.error("❌ Update appointment error:", error);
-    res
-      .status(500)
-      .json({ success: false, message: "Server error updating appointment" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
 const updateAppointmentStatus = async (req, res) => {
-  console.log(`📝 Updating appointment status ${req.params.id}:`, req.body);
   try {
     const { status } = req.body;
     const appointment = await Appointment.findByPk(req.params.id);
-    if (!appointment) {
+    if (!appointment)
       return res
         .status(404)
         .json({ success: false, message: "Appointment not found" });
-    }
     await appointment.update({ status });
-    console.log("✅ Appointment status updated:", appointment.id);
-    res.json({
-      success: true,
-      message: "Appointment status updated",
-      data: appointment,
-    });
+    res.json({ success: true, message: "Status updated", data: appointment });
   } catch (error) {
-    console.error("❌ Update status error:", error);
-    res
-      .status(500)
-      .json({ success: false, message: "Server error updating status" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
 const deleteAppointment = async (req, res) => {
-  console.log(`🗑️ Deleting appointment ${req.params.id}...`);
   try {
     const appointment = await Appointment.findByPk(req.params.id);
-    if (!appointment) {
+    if (!appointment)
       return res
         .status(404)
         .json({ success: false, message: "Appointment not found" });
-    }
     await appointment.destroy();
-    console.log("✅ Appointment deleted:", req.params.id);
-    res.json({ success: true, message: "Appointment deleted successfully" });
+    res.json({ success: true, message: "Appointment deleted" });
   } catch (error) {
-    console.error("❌ Delete appointment error:", error);
-    res
-      .status(500)
-      .json({ success: false, message: "Server error deleting appointment" });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
